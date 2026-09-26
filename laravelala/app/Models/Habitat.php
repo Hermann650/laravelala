@@ -21,4 +21,19 @@ class Habitat extends Model
         ->orderBy('capacity', 'desc')
         ->get();
     }
+
+    public static function getNameLocationDescription()
+    {
+        return Habitat::select('name', 'location', 'description')
+        ->orderBy('capacity', 'desc')
+        ->limit(2)
+        ->get();
+    }
+
+    public static function getHabCapStat()
+    {
+        return Habitat::select('name', 'capacity', 'status')
+        ->orderBy('name', 'desc')
+        ->first();
+    }
 }
