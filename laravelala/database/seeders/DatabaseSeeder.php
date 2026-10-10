@@ -6,6 +6,12 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+use Illuminate\Support\Facades\DB;
+
+// Model
+use App\Models\Animal;
+use App\Models\Habitat;
+
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
@@ -15,11 +21,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        Animal::truncate();
+        Habitat::truncate();
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+
+        Habitat::factory(50)->create();
+        Animal::factory(100)->create();
     }
 }
