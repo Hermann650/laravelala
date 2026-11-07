@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 // Model
 use App\Models\Animal;
 use App\Models\Habitat;
+use App\Models\Announcement;
 
 class DatabaseSeeder extends Seeder
 {
@@ -29,5 +30,6 @@ class DatabaseSeeder extends Seeder
 
         Habitat::factory(50)->create();
         Animal::factory(100)->create();
+        Announcement::factory(30)->create();
     }
 }
