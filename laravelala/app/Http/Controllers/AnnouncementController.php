@@ -11,6 +11,11 @@ use App\Models\Announcement;
 
 class AnnouncementController extends Controller
 {
+    public function index() {
+
+        return view('announcement');
+    }
+
     public function getAllAnnouncement() {
         $allData = Announcement::getAll();
 
