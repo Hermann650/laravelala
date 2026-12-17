@@ -26,10 +26,12 @@ class DatabaseSeeder extends Seeder
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
         Animal::truncate();
         Habitat::truncate();
+        User::truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         Habitat::factory(50)->create();
         Animal::factory(100)->create();
         Announcement::factory(30)->create();
+        User::factory(4)->create();
     }
 }

@@ -13,6 +13,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="p-4">
+    @include("navbar")
     <h1>Announcements</h1>
     <h4>Klik card untuk mengetik</h4>
     <hr>
